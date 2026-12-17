@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spantally"
+version = "0.1.0"
+description = "Find LLM token usage that is counted more than once in OpenTelemetry traces: rollup spans, running totals, dual-emitted attribute names, cache buckets."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Hassaan" }]
+keywords = ["opentelemetry", "llm", "observability", "tokens", "cost", "agents", "genai", "otlp"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+spantally = "spantally.cli:main"
+
+[project.urls]
+Repository = "https://github.com/hassaanop-commits/spantally"
+
+[tool.setuptools]
+packages = ["spantally"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
